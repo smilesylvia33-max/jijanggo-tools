@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지장고 도구함</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1a1514,#f3ecea);--mute:light-dark(#6b6260,#b3a7a4);--line:light-dark(#ece4e2,#3a2c29);--card:light-dark(#faf6f5,#211816);--red:#C0392B;--redt:light-dark(#a93226,#ff8a7d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;padding-block:22px}
+.logo{height:56px;width:auto;border-radius:10px;background:#fff;padding:4px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800}
+header p{margin:4px 0 0;font-size:15px;opacity:.92}
+main{padding-block:36px 48px}
+h2{font-size:22px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;min-height:170px}
+a.card:hover,a.card:focus-visible{border-color:var(--red);outline:none}
+.card b{font-size:19px}
+.card span{color:var(--mute);font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--red);color:#fff}
+.tag.wait{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.card .go{margin-top:auto;font-weight:600;color:var(--redt)}
+.soon{opacity:.75}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;color:var(--mute)}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img class="logo" src="logo.png" alt="지장고 로고" onerror="this.remove()">
+  <div><h1>지장고 도구함</h1><p>토지·공장·창고 중개 실무 도구</p></div>
+</div></header>
+
+<main class="wrap">
+  <h2>시세·투자</h2>
+  <div class="grid">
+    <a class="card" href="yield/">
+      <span class="tag">사용 가능</span>
+      <b>수익률 분석기</b>
+      <span>매매가·보증금·월세·대출 조건으로 표면·순·자기자본수익률, IRR, 적정 매매가 역산, 전월세 전환 상한까지</span>
+      <span class="go">열기 →</span>
+    </a>
+    <div class="card soon">
+      <span class="tag wait">준비 중</span>
+      <b>공장·창고 실거래 지도</b>
+      <span>반경 안 공장·창고·공장용지 실거래와 대지 평당가</span>
+    </div>
+  </div>
+
+  <h2>중개·계약</h2>
+  <div class="grid">
+    <div class="card soon">
+      <span class="tag wait">준비 중</span>
+      <b>공적장부 통합 열람</b>
+      <span>주소 한 번으로 건축물대장(총괄표제부·착공일·변동사항 포함)·토지대장·토지이용계획·공시지가</span>
+    </div>
+    <div class="card soon">
+      <span class="tag wait">준비 중</span>
+      <b>매물 문구 생성기</b>
+      <span>한방·부동산포스·당근·블로그 문구를 한 번에, 표시·광고 명시사항 점검 포함</span>
+    </div>
+  </div>
+
+  <h2>콘텐츠·업무지원</h2>
+  <div class="grid">
+    <div class="card soon">
+      <span class="tag wait">준비 중</span>
+      <b>QR 생성기</b>
+      <span>매물·블로그·명함용 QR을 지장고 색으로</span>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <b>지장고부동산중개법인(주)</b> · 대표 최종일 · 경기도 광주시 회안대로 16, 2층 · 중개사무소 등록번호 41610-2021-00085 · 전화 031-765-6235<br>
+  이 도구들의 계산 결과는 상담용 참고자료이며 세금·대출 조건은 세무사·금융기관 확인이 필요합니다
+</div></footer>
+</body>
+</html>
