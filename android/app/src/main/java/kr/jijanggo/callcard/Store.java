@@ -58,6 +58,7 @@ public class Store {
     public boolean oncePerDay() { return flag("oncePerDay", true); }
     public boolean askMissed() { return flag("askMissed", true); }
     public boolean askOutgoing() { return flag("askOutgoing", true); }
+    public boolean attachImage() { return flag("attachImage", true); }
     public boolean stable() { return flag("stable", false); }
 
     public long lastHandled() { return p.getLong("lastHandled", 0); }

@@ -19,6 +19,8 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.graphics.BitmapFactory;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -35,7 +37,8 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private TextView status, history;
     private EditText eCompany, eName, ePhone, eLink, eIn, eOut, eMiss;
-    private CheckBox cEnabled, cUnknown, cOnce, cMissed, cOutgoing, cStable;
+    private ImageView preview;
+    private CheckBox cAttach, cEnabled, cUnknown, cOnce, cMissed, cOutgoing, cStable;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -80,6 +83,20 @@ public class MainActivity extends Activity {
             catch (Exception e) { Toast.makeText(this, "링크를 열 수 없어요", Toast.LENGTH_SHORT).show(); }
         }, false));
 
+        LinearLayout cImg = card("명함 그림");
+        cAttach = check(cImg, "문자에 명함 그림 붙이기 (사진 문자로 보내요)", s.attachImage());
+        preview = new ImageView(this);
+        preview.setAdjustViewBounds(true);
+        preview.setMaxHeight(dp(360));
+        cImg.addView(preview);
+        cImg.addView(button("그림 바꾸기 (갤러리에서 고르기)", v -> {
+            Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+            pick.setType("image/*");
+            try { startActivityForResult(Intent.createChooser(pick, "명함 그림 고르기"), 9); }
+            catch (Exception e) { Toast.makeText(this, "갤러리를 열 수 없어요", Toast.LENGTH_SHORT).show(); }
+        }, false));
+        cImg.addView(button("기본 그림으로", v -> { ImageProvider.resetDefault(this); showPreview(); }, false));
+
         LinearLayout c2 = card("보낼 문구");
         c2.addView(text("{상호} {이름} {연락처} {링크} 자리는 위 내 정보로 바뀌어요", 13, GRAY, false));
         eIn = field(c2, "받은 전화", s.template(Store.INCOMING), true);
@@ -122,12 +139,33 @@ public class MainActivity extends Activity {
         s.put("t_out", eOut.getText().toString());
         s.put("t_miss", eMiss.getText().toString());
         s.setFlag("enabled", cEnabled.isChecked());
+        s.setFlag("attachImage", cAttach.isChecked());
         s.setFlag("unknownOnly", cUnknown.isChecked());
         s.setFlag("oncePerDay", cOnce.isChecked());
         s.setFlag("askOutgoing", cOutgoing.isChecked());
         s.setFlag("askMissed", cMissed.isChecked());
         Toast.makeText(this, "저장했어요", Toast.LENGTH_SHORT).show();
         refresh();
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == 9 && res == RESULT_OK && data != null && data.getData() != null) {
+            if (ImageProvider.setFrom(this, data.getData())) {
+                Toast.makeText(this, "명함 그림을 바꿨어요", Toast.LENGTH_SHORT).show();
+                showPreview();
+            } else Toast.makeText(this, "그림을 가져오지 못했어요", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void showPreview() {
+        ImageProvider.ensure(this);
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inSampleSize = 2;
+            preview.setImageBitmap(BitmapFactory.decodeFile(ImageProvider.file(this).getAbsolutePath(), o));
+        } catch (Exception ignored) { }
     }
 
     private void applyStable() {
@@ -190,6 +228,7 @@ public class MainActivity extends Activity {
                 + (s.enabled() ? "✔ 사용 중" : "✖ 꺼져 있음");
         status.setText(st);
         history.setText(s.historyText());
+        showPreview();
         if (s.stable()) applyStable();
     }
 
