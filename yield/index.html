@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지장고 수익률 분석기</title>
+<link rel="manifest" href="/yield/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/yield/apple-touch-icon.png">
+<link rel="icon" href="/yield/icon-192.png">
+<meta name="theme-color" content="#00a86b">
+
 <meta name="claude:search" content="부동산 임대·투자 수익률을 계산하는 상담용 도구입니다. 매매가·보증금·월세·대출 조건을 넣으면 표면·순·자기자본수익률, IRR, 적정 매매가 역산, 금리·매매가 민감도 표가 바로 계산됩니다. 전월세 전환율 상한 계산, 물건 비교함, 고객 안내 문구 복사, 쓰실 때 확인할 점이 함께 있습니다. 흰 바탕에 초록 띠를 두른 약 라벨 스타일의 투자 분석 계산기입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
@@ -115,12 +120,13 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 <header class="strip"><div class="wrap">
   <div><h1>수익률 분석기</h1><p>임대·투자 수익률, 적정 매매가 역산, 보유기간 IRR까지 한 번에</p></div>
   <div class="chips" id="types" role="group" aria-label="물건 유형"></div>
+  <button type="button" id="installBtn" class="chip" hidden style="background:#fff;color:#04140d;border-color:#fff">📲 앱으로 설치</button>
 </div></header>
 <div class="mini" aria-hidden="true"><span>자기자본 <b id="mRoe">-</b></span><span>표면 <b id="mGross">-</b></span><span>IRR <b id="mIrr">-</b></span></div>
 
 <div class="app">
 <div class="lp">
-<p class="lp-h">매물 숫자 입력 — 막대를 끌거나 숫자를 쳐 넣으면 오른쪽이 바로 바뀝니다</p>
+<p class="lp-h">매물 숫자 입력 — 막대를 끌거나 숫자를 쳐 넣으면 결과가 바로 바뀝니다</p>
 <form class="inputs" id="f" onsubmit="return false">
   <fieldset><legend>물건</legend>
     <div class="row" style="grid-template-columns:minmax(0,1fr)"><input class="txt" id="name" aria-label="물건명" placeholder="물건명 (예: 매산동 공장)"></div>
@@ -528,6 +534,13 @@ const _write=write;write=function(o){_write(o);for(const k of Object.keys(SL)){s
 const _rc=renderConv;renderConv=function(){_rc();put('cBase');put('cAmt')};
 render();
 }
+</script>
+<script>
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/yield/sw.js',{scope:'/yield/'})}catch(e){}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b)b.hidden=false});
+document.getElementById('installBtn')?.addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;document.getElementById('installBtn').hidden=true});
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.hidden=true});
 </script>
 </body>
 </html>

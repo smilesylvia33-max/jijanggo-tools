@@ -1,0 +1,14 @@
+{
+  "name": "지장고 수익률 분석기",
+  "short_name": "수익률분석기",
+  "start_url": "/yield/",
+  "scope": "/yield/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00a86b",
+  "icons": [
+    {"src": "/yield/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/yield/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/yield/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
