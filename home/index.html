@@ -1020,7 +1020,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                 <path d="M59 76V34H72L89 55V34H101V76H89L72 55V76H59Z" fill="#FFFFFF"></path>
                                 <text x="60" y="90" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900" font-family="Pretendard, sans-serif">지장고</text>
                             </svg>
-                            <img id="headerCustomLogo" src="" alt="지장고 공식 로고" class="hidden w-full h-full object-contain bg-white">
+                            <img id="headerCustomLogo" src="/yield/icon-192.png" alt="지장고 공식 로고" class="w-full h-full object-contain bg-white">
                         </div>
                         <div class="leading-tight">
                             <div class="text-lg sm:text-xl font-extrabold tracking-tight text-jijanggo-charcoal">
@@ -3676,6 +3676,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         })();
     </script>
 
+<style id="jj-mobile">
+@media (max-width:640px){
+ header .leading-tight>div:first-child{font-size:15px!important;white-space:nowrap}
+ header .leading-tight>div:last-child{font-size:10px!important;white-space:nowrap}
+ header a[href^="tel:"]{padding:10px 12px!important}
+ header a[href^="tel:"] span{display:none}
+ header #headerLogoWrap{width:40px;height:40px}
+}
+#headerDefaultLogo{display:none!important}
+#headerCustomLogo{display:block!important}
+</style>
 <style id="jj-public">
 #properties,a[href="#properties"],#propertyModal{display:none!important}
 .jj-hide{display:none!important}
