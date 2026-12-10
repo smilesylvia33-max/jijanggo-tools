@@ -10,23 +10,22 @@
 <meta name="theme-color" content="#00a86b">
 
 <meta name="claude:search" content="부동산 임대·투자 수익률을 계산하는 상담용 도구입니다. 매매가·보증금·월세·대출 조건을 넣으면 표면·순·자기자본수익률, IRR, 적정 매매가 역산, 금리·매매가 민감도 표가 바로 계산됩니다. 전월세 전환율 상한 계산, 물건 비교함, 고객 안내 문구 복사, 쓰실 때 확인할 점이 함께 있습니다. 흰 바탕에 초록 띠를 두른 약 라벨 스타일의 투자 분석 계산기입니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e6f2ec);--mute:light-dark(#56615c,#9db3a9);--line:light-dark(#dde4e0,#1c3a2d);--panel:light-dark(#f3f8f5,#0a1f17);--em:#00a86b;--emt:light-dark(#00754b,#3fd69a);--pink:light-dark(#ffd6e0,#5a2232);--pinkb:light-dark(#e98aa2,#a54862);--neg:light-dark(#b81f45,#ff8aa5);--mid:light-dark(#f1f3f2,#15261f);--strip:#00a86b;--stripink:#04140d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.n{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Pretendard Variable",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
 .band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .strip{background:var(--strip);color:var(--stripink);padding:18px max(4vw,16px) 16px}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-h1{font:800 clamp(30px,4vw,44px)/1.05 "Schibsted Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0}
+h1{font:800 clamp(30px,4vw,44px)/1.05 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em;margin:0}
 .strip p{margin:4px 0 0;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:600 15px/1 "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--stripink);background:transparent;color:var(--stripink);cursor:pointer}
+.chip{font:600 15px/1 "Pretendard Variable",Pretendard,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--stripink);background:transparent;color:var(--stripink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--stripink);color:#fff}
 .chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--emt);outline-offset:2px}
 .main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}
@@ -44,24 +43,24 @@ legend{font-weight:800;font-size:17px;padding:0 8px 0 0}
 .row .sl::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
 .row .sl::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--em);border:3px solid var(--bg)}
 .slx{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-4px}
-.fld input,.fld select{border:0;background:transparent;color:var(--ink);font:16px "Schibsted Grotesk",sans-serif;width:100%;height:100%;padding:0 4px 0 10px;text-align:right;outline:0}
-.fld select{text-align:left;font-family:"Noto Sans KR",sans-serif}
+.fld input,.fld select{border:0;background:transparent;color:var(--ink);font:16px "Pretendard Variable",Pretendard,sans-serif;width:100%;height:100%;padding:0 4px 0 10px;text-align:right;outline:0}
+.fld select{text-align:left;font-family:"Pretendard Variable",Pretendard,sans-serif}
 .fld span{font-size:13px;color:var(--mute);white-space:nowrap}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--em)}
-.txt{width:100%;height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font:16px "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+.txt{width:100%;height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font:16px "Pretendard Variable",Pretendard,sans-serif;background:var(--bg);color:var(--ink)}
 .res{position:sticky;top:12px}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px}
-.big{font:800 clamp(52px,8vw,88px)/.95 "Schibsted Grotesk",sans-serif;letter-spacing:-.03em;color:var(--emt)}
+.big{font:800 clamp(52px,8vw,88px)/.95 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;color:var(--emt)}
 .big.neg{color:var(--neg)}
 .hero .lbl{font-weight:600;font-size:15px}
 .verdict{font-size:16px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-left:1px solid var(--line);margin:16px 0}
 .kpi{padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kpi b{display:block;font:700 22px/1.2 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.kpi b{display:block;font:700 22px/1.2 "Pretendard Variable",Pretendard,sans-serif;white-space:nowrap}
 .kpi span{font-size:13px;color:var(--mute)}
 .kpi .ok{color:var(--emt)}.kpi .bad{color:var(--neg)}
-h2{font:800 clamp(24px,3vw,32px)/1.1 "Schibsted Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:800 clamp(24px,3vw,32px)/1.1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
 h3{font-size:17px;margin:18px 0 8px}
 .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
 .wf{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:15px}
@@ -87,13 +86,13 @@ tr.cur td{font-weight:800;background:color-mix(in oklab,var(--em) 14%,transparen
 .heat td{text-align:center;font-weight:600;border:2px solid var(--bg)}
 .heat td.me{outline:3px solid var(--ink);outline-offset:-3px}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px "Schibsted Grotesk","Noto Sans KR",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text{font:13px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none}
-.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.sm{min-height:36px;padding:0 10px;font-size:13px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radius:8px;padding:12px;font:15px/1.6 "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radius:8px;padding:12px;font:15px/1.6 "Pretendard Variable",Pretendard,sans-serif;background:var(--bg);color:var(--ink)}
 .formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
 .formula div{border-top:1px solid var(--line);padding:10px 0}
 .formula b{display:block}
@@ -101,7 +100,7 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 .note{font-size:13px;color:var(--mute)}
 .mini{display:none}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}
-.mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);padding:8px max(4vw,16px);font-size:15px}.mini b{font-family:"Schibsted Grotesk",sans-serif}}
+.mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);padding:8px max(4vw,16px);font-size:15px}.mini b{font-family:"Pretendard Variable",Pretendard,sans-serif}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 160px}.wf{grid-template-columns:6.5em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.wf .bar i,.stack div{transition:width .35s ease,left .35s ease}}
 .app{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);align-items:start}
@@ -119,15 +118,97 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 .roll .x{border:0;background:none;color:var(--neg);font-size:22px;min-width:36px;min-height:40px;cursor:pointer}
 .fld input[readonly]{color:var(--mute)}
 #cfSvg text{font-size:12px;fill:var(--mute)}
+
+/* ===== 지장고 디자인 (빨강·회색) ===== */
+[hidden]{display:none!important}
+:root{--red:#e0382a;--em:#e0382a;--emt:light-dark(#c42a1d,#ff7466);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#6b7179,#a3a9b1);
+--line:light-dark(#e4e6ea,#2c3036);--panel:light-dark(#f4f5f7,#14171b);--bg:light-dark(#ffffff,#0d0f12);--card:light-dark(#ffffff,#1a1d22);
+--pink:light-dark(#fdecea,#3a1c19);--pinkb:light-dark(#f29b92,#b5483d);--neg:light-dark(#c42a1d,#ff7b6f);--mid:light-dark(#f4f5f7,#1f2328);
+--pos:light-dark(#4a5058,#b4bac2);--posl:light-dark(#aeb4bb,#5d646d);--strip:#e0382a;--stripink:#fff}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.n,.big,.kpi b,.fld input,table,svg text{font-family:"Pretendard Variable",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.strip{background:var(--red);color:#fff;padding:18px max(4vw,16px)}
+.strip .wrap{align-items:center}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;border-radius:14px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+h1{font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;color:#fff}
+.strip p{opacity:.9;font-size:14px;margin-top:2px}
+.chip{font-weight:600;font-size:15px;border:1.5px solid rgba(255,255,255,.7);color:#fff;background:transparent;border-radius:999px}
+.chip[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+#installBtn{background:#1d2025;color:#fff;border-color:#1d2025}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb4ab;outline-offset:2px}
+/* 왼쪽 입력: 카드 */
+.lp{background:var(--panel);border-right:1px solid var(--line);padding:16px 16px 60px}
+.lp-h{color:var(--mute);font-weight:600;font-size:13px}
+.inputs fieldset{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:16px;background:var(--card);margin:0 0 14px;padding:0 16px 8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+legend{float:left;width:calc(100% + 32px);margin:0 -16px 6px;padding:12px 16px;font-size:16px;font-weight:700;border-bottom:1px solid var(--line);background:light-dark(#fafafb,#1f2328);border-radius:16px 16px 0 0;position:relative}
+legend::before{content:"";display:inline-block;width:4px;height:14px;border-radius:2px;background:var(--red);margin-right:8px;vertical-align:-1px}
+legend+*{clear:both}
+.row{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label{font-size:14px;font-weight:600;color:var(--mute)}
+.fld{height:48px;border:1.5px solid var(--line);border-radius:12px;padding-right:12px;background:var(--bg)}
+.fld:focus-within{border-color:var(--red);box-shadow:0 0 0 3px light-dark(rgba(224,56,42,.12),rgba(224,56,42,.25))}
+.fld input,.fld select{font-size:17px;font-weight:700;padding-left:14px}
+.fld select{font-size:15px;font-weight:600}
+.fld span{font-size:13px}
+.row small{margin-top:0;font-size:12.5px}
+.row .sl{height:28px;margin:0}
+.row .sl::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--p,0%),var(--line) var(--p,0%))}
+.row .sl::-webkit-slider-thumb{width:24px;height:24px;background:#fff;border:3px solid var(--red);box-shadow:0 1px 4px rgba(0,0,0,.2);margin-top:-9px;transition:transform .12s}
+.row .sl:active::-webkit-slider-thumb{transform:scale(1.2)}
+.row .sl::-moz-range-progress{height:6px;border-radius:3px;background:var(--red)}
+.row .sl::-moz-range-thumb{background:#fff;border:3px solid var(--red)}
+.row .sl:disabled{opacity:.35}
+.slx{font-size:11px;margin-top:-6px}
+.chk{border-bottom:1px solid var(--line);font-size:14.5px;padding:10px 0}
+.chk input{accent-color:var(--red)}
+.txt{height:48px;border-radius:12px;font-size:16px;font-weight:600}
+.btn{border-radius:12px;font-weight:700;background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--red);border-color:var(--red)}
+/* 오른쪽 결과 */
+.rp .main{padding-top:4px}
+.hero{border-bottom:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero .lbl{color:var(--red);font-weight:700;font-size:14px}
+.big{color:var(--ink);font-weight:800;letter-spacing:-.04em}
+.big.neg{color:var(--neg)}
+.verdict{font-size:15.5px;color:var(--ink);line-height:1.6}
+.kpis{border-left:0;gap:8px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.kpi b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.kpi span{font-size:12.5px}
+.kpi .ok{color:var(--ink)}.kpi .bad{color:var(--neg)}
+h2{font-weight:800;letter-spacing:-.03em}
+h2::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--red);margin-bottom:12px}
+.res h3{font-size:16px}
+.warn li{background:var(--pink);border-radius:10px;padding:8px 12px}
+.warn li.good{background:var(--panel)}
+.zone{background:var(--panel)}
+th{font-weight:600}
+tr.cur td{background:light-dark(#fdecea,#3a1c19)}
+.heat td.me{outline:3px solid var(--red)}
+.tip{background:#1d2025;color:#fff;border-radius:8px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px}
+textarea{border-radius:12px}
+/* 휴대폰: 결과 띠를 화면 아래에 고정 */
+@media(max-width:700px){
+ .lp{padding:12px 12px 20px}
+ .mini{display:flex!important;position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;background:var(--red);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+ .mini b{font-size:18px;font-weight:800;margin-left:4px}
+ body{padding-bottom:64px}
+ .brand img{width:46px;height:46px}
+ .hero{padding:18px 16px}
+}
+@media(min-width:701px){.mini{display:none!important}}
 </style>
 </head>
 <body>
 <header class="strip"><div class="wrap">
-  <div><h1>수익률 분석기</h1><p>임대·투자 수익률, 적정 매매가 역산, 보유기간 IRR까지 한 번에</p></div>
+  <div class="brand"><img src="/yield/icon-192.png" alt="지장고" width="56" height="56"><div><h1>수익률 분석기</h1><p>지장고 · 토지 공장 창고 임대·투자 수익률, 적정 매매가, 보유기간 IRR</p></div></div>
   <div class="chips" id="types" role="group" aria-label="물건 유형"></div>
-  <button type="button" id="installBtn" class="chip" hidden style="background:#fff;color:#04140d;border-color:#fff">📲 앱으로 설치</button>
+  <button type="button" id="installBtn" class="chip" hidden >📲 앱으로 설치</button>
 </div></header>
-<div class="mini" aria-hidden="true"><span>자기자본 <b id="mRoe">-</b></span><span>표면 <b id="mGross">-</b></span><span>IRR <b id="mIrr">-</b></span></div>
+<div class="mini" aria-hidden="true"><span>자기자본수익률 <b id="mRoe">-</b></span><span>표면 <b id="mGross">-</b></span><span>IRR <b id="mIrr">-</b></span></div>
 
 <div class="app">
 <div class="lp">
@@ -362,7 +443,7 @@ function chips(){$('types').innerHTML=Object.entries(TYPES).map(([k,t])=>`<butto
 function kpi(lbl,val,cls=''){return `<div class="kpi"><b class="${cls}">${val}</b><span>${lbl}</span></div>`}
 
 function render(){const o=read(),R=calc(o),T=TYPES[type],tgt=o.target/100;
- for(const el of document.querySelectorAll('[data-won]')){const h=$(el.id+'_h');if(h)h.textContent=won(parseFloat(el.value)||0)}
+ for(const el of document.querySelectorAll('[data-won]')){const h=$(el.id+'_h');if(h)h.textContent=won(parseFloat(String(el.value).replace(/,/g,''))||0)}
  $('landA_h').textContent=o.landA?`${py(o.landA).toLocaleString(undefined,{maximumFractionDigits:1})}평`+(o.price?` · 토지 평당 ${wonS(o.price/py(o.landA))}`:''):'';
  $('bldgA_h').textContent=o.bldgA?`${py(o.bldgA).toLocaleString(undefined,{maximumFractionDigits:1})}평`+(o.rent?` · 건물 평당 월세 ${(o.rent/py(o.bldgA)).toFixed(2)}만원`:''):'';
  $('acq_h').textContent=`${won(R.acq)} · ${T.note}`;
@@ -395,10 +476,10 @@ function render(){const o=read(),R=calc(o),T=TYPES[type],tgt=o.target/100;
  if(R.prin1>0)wfRows.push(['원금상환',-R.prin1,R.NOI-R.ds1,'pk']);
  wfRows.push(['남는 현금',R.NOI-R.ds1,0,'tot']);
  $('wf').innerHTML=wfRows.map(([l,val,start,c])=>{const w=Math.min(100,Math.abs(val)/base*100);let left=c==='pk'?Math.max(0,start/base*100):0;if(c!=='pk'&&val<0)left=0;
-  const col=c==='em'?'var(--em)':c==='tot'?(val<0?'var(--neg)':'var(--ink)'):'var(--pink)';const bd=c==='pk'?'box-shadow:inset 0 0 0 1.5px var(--pinkb);':'';
+  const col=c==='em'?'var(--pos)':c==='tot'?(val<0?'var(--neg)':'var(--ink)'):'var(--pink)';const bd=c==='pk'?'box-shadow:inset 0 0 0 1.5px var(--pinkb);':'';
   return `<span class="${c==='tot'?'tot':''}">${l}</span><div class="bar"><i style="left:${left}%;width:${Math.max(w,.5)}%;background:${col};${bd}"></i></div><span class="v n ${c==='tot'?'tot':''}">${val<0&&c==='pk'?'−':''}${won(Math.abs(val))}${c==='tot'&&val<0?' 적자':''}</span>`}).join('');
 
- const tot=Math.max(R.total,1);const segs=[['보증금',R.D,'var(--mid)','var(--ink)'],['대출',R.L,'var(--pink)','var(--ink)'],['실투자금',Math.max(0,R.E),'var(--em)','#04140d']];
+ const tot=Math.max(R.total,1);const segs=[['보증금',R.D,'var(--mid)','var(--ink)'],['대출',R.L,'var(--pink)','var(--ink)'],['실투자금',Math.max(0,R.E),'var(--pos)','#04140d']];
  $('totalLbl').textContent=`총매입비 ${won(R.total)}`;
  $('stack').innerHTML=segs.filter(s=>s[1]>0).map(([l,val,bg,fg])=>`<div style="width:${val/tot*100}%;background:${bg};color:${fg}">${val/tot>.14?l+' '+wonS(val):''}</div>`).join('');
  $('stackLg').innerHTML=segs.map(([l,val,bg])=>`<span><i style="background:${bg};box-shadow:inset 0 0 0 1px var(--line)"></i>${l} ${won(val)} (${(val/tot*100).toFixed(0)}%)</span>`).join('');
@@ -440,7 +521,7 @@ function drawLtv(){const s=$('ltvSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!
  const path=pts.map((d,i)=>(i?'L':'M')+X(d.l).toFixed(1)+','+Y(d.v).toFixed(1)).join('');
  const ref=R.net!=null?`<line x1="${ml}" x2="${W-mr}" y1="${Y(R.net)}" y2="${Y(R.net)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-mr}" y="${Y(R.net)+(pts[pts.length-1].v<R.net?-8:18)}" text-anchor="end">대출 전 순수익률 ${pct(R.net,1)}</text>`:'';
  const cl=Math.min(80,Math.max(0,o.ltv));const cv=R.E>0?R.roe:null;
- s.innerHTML=g+ref+`<path d="${path}" fill="none" stroke="var(--em)" stroke-width="2.5" stroke-linejoin="round"/>`+(cv!=null?`<circle cx="${X(cl)}" cy="${Y(cv)}" r="6" fill="var(--em)" stroke="var(--bg)" stroke-width="2"/><text x="${X(cl)}" y="${Y(cv)-12}" text-anchor="middle" style="fill:var(--ink);font-weight:700">현재 ${pct(cv,1)}</text>`:'')+`<line id="lx" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" opacity="0"/><rect x="${ml}" y="0" width="${W-ml-mr}" height="${H}" fill="transparent" id="lhit"/>`;
+ s.innerHTML=g+ref+`<path d="${path}" fill="none" stroke="var(--pos)" stroke-width="2.5" stroke-linejoin="round"/>`+(cv!=null?`<circle cx="${X(cl)}" cy="${Y(cv)}" r="6" fill="var(--pos)" stroke="var(--bg)" stroke-width="2"/><text x="${X(cl)}" y="${Y(cv)-12}" text-anchor="middle" style="fill:var(--ink);font-weight:700">현재 ${pct(cv,1)}</text>`:'')+`<line id="lx" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" opacity="0"/><rect x="${ml}" y="0" width="${W-ml-mr}" height="${H}" fill="transparent" id="lhit"/>`;
  const tip=$('ltvTip'),hit=$('lhit'),lx=$('lx');
  const mv=e=>{const b=s.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-b.left;const l=Math.round(((x-ml)/(W-ml-mr)*80)/5)*5;const d=pts.find(p=>p.l===Math.max(0,Math.min(80,l)));if(!d)return;lx.setAttribute('x1',X(d.l));lx.setAttribute('x2',X(d.l));lx.setAttribute('opacity',.4);tip.style.display='block';tip.textContent=`대출 ${d.l}% → 자기자본수익률 ${pct(d.v)}`;const tx=Math.min(W-tip.offsetWidth-4,Math.max(4,X(d.l)-tip.offsetWidth/2));tip.style.left=tx+'px';tip.style.top=Math.max(0,Y(d.v)-44)+'px'};
  hit.addEventListener('mousemove',mv);hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{tip.style.display='none';lx.setAttribute('opacity',0)})}
@@ -448,7 +529,7 @@ const ltvRO=new ResizeObserver(()=>drawLtv());ltvRO.observe($('ltvFig'));
 
 function renderHeat(o,R){const tgt=o.target/100;const rates=[];for(let k=-4;k<=4;k++){const v=+(o.rate+k*0.5).toFixed(2);if(v>0)rates.push(v)}const dps=[-15,-10,-5,0,5,10,15];
  const head=`<thead><tr><th>금리 \\ 매매가</th>${dps.map(d=>`<th class="n">${d>0?'+':''}${d}%<br>${wonS(o.price*(1+d/100))}</th>`).join('')}</tr></thead>`;
- const body=rates.map(rr=>`<tr><td class="n"><b>${rr.toFixed(2)}%</b></td>${dps.map(d=>{const x=calc(o,{price:o.price*(1+d/100),rate:rr});const v=x.E>0?x.roe:null;if(v==null)return '<td>-</td>';const diff=v-tgt;const p=Math.round(Math.min(1,Math.abs(diff)/0.05)*70);const col=diff>=0?`color-mix(in oklab,var(--em) ${p}%,var(--mid))`:`color-mix(in oklab,var(--pinkb) ${p}%,var(--mid))`;return `<td class="n ${d===0&&Math.abs(rr-o.rate)<1e-6?'me':''}" style="background:${col}">${pct(v,1)}</td>`}).join('')}</tr>`).join('');
+ const body=rates.map(rr=>`<tr><td class="n"><b>${rr.toFixed(2)}%</b></td>${dps.map(d=>{const x=calc(o,{price:o.price*(1+d/100),rate:rr});const v=x.E>0?x.roe:null;if(v==null)return '<td>-</td>';const diff=v-tgt;const p=Math.round(Math.min(1,Math.abs(diff)/0.05)*70);const col=diff>=0?`color-mix(in oklab,var(--posl) ${p}%,var(--mid))`:`color-mix(in oklab,var(--pinkb) ${p}%,var(--mid))`;return `<td class="n ${d===0&&Math.abs(rr-o.rate)<1e-6?'me':''}" style="background:${col}">${pct(v,1)}</td>`}).join('')}</tr>`).join('');
  $('heat').innerHTML=head+'<tbody>'+body+'</tbody>'}
 
 function renderCF(o,R){const tgt=o.target/100;
@@ -459,7 +540,7 @@ function renderCF(o,R){const tgt=o.target/100;
  $('cf').innerHTML=`<thead><tr><th>연차</th><th>유효임대수입</th><th>NOI</th><th>이자</th><th>원금</th><th>매각 회수</th><th>현금흐름</th><th style="width:28%"></th></tr></thead><tbody>`+
   `<tr><td>0 (매입)</td><td></td><td></td><td></td><td></td><td></td><td class="n">${wonS(R.flows[0])}</td><td>${bar(R.flows[0],mx)}</td></tr>`+
   R.rows.map((x,i)=>`<tr><td class="n">${x.y}년</td><td class="n">${wonS(x.egi)}</td><td class="n">${wonS(x.noi)}</td><td class="n">${wonS(x.int)}</td><td class="n">${wonS(x.prin)}</td><td class="n">${i===R.N-1?wonS(R.saleNet):''}</td><td class="n"><b>${wonS(R.flows[i+1])}</b></td><td>${bar(R.flows[i+1],mx)}</td></tr>`).join('')+'</tbody>'}
-const bar=(v,mx)=>`<div style="height:12px;width:${Math.max(1,Math.abs(v)/mx*100)}%;background:${v<0?'var(--pinkb)':'var(--em)'};border-radius:0 3px 3px 0"></div>`;
+const bar=(v,mx)=>`<div style="height:12px;width:${Math.max(1,Math.abs(v)/mx*100)}%;background:${v<0?'var(--pinkb)':'var(--pos)'};border-radius:0 3px 3px 0"></div>`;
 
 function renderCmp(){let list=load();if(!list){list=EXAMPLES.map((e,i)=>({...e,id:'ex'+i}));store(list)}
  if(!list.length){$('cmp').innerHTML='<tbody><tr><td>저장한 물건이 없습니다. 왼쪽 아래 "비교함에 저장"을 누르세요</td></tr></tbody>';return}
@@ -483,7 +564,7 @@ const CONV_KEY=KEY+'_conv';
 let conv={base:3.25,law:'auto',reg:'54000',amt:''};
 try{const c=JSON.parse(localStorage.getItem(CONV_KEY)||'null');if(c)conv={...conv,...c}}catch(e){}
 $('cBase').value=conv.base;$('cLaw').value=conv.law;$('cReg').value=conv.reg;$('cAmt').value=conv.amt;
-function renderConv(){const o=read();const base=parseFloat($('cBase').value)||0;const lawSel=$('cLaw').value;
+function renderConv(){const o=read();const base=parseFloat(String($('cBase').value).replace(/,/g,''))||0;const lawSel=$('cLaw').value;
  const house=lawSel==='house'||(lawSel==='auto'&&TYPES[type].house);
  const rate=house?Math.min(0.10,base/100+0.02):Math.min(0.12,base/100*4.5);
  const reg=+$('cReg').value, conv0=o.dep+o.rent*100;
@@ -578,7 +659,7 @@ function drawCFChart(){const s=$('cfSvg');if(!s)return;const W=s.clientWidth,H=s
  const narrow=W<520,ml=narrow?8:58,mr=12,mt=24,mb=32,iw=W-ml-mr,ih=H-mt-mb,Y=v=>mt+(mx-v)/span*ih,bw=iw/vals.length;
  let o='';if(!narrow)for(const v of [mx,mn].filter(v=>Math.abs(v)>span*0.08)){o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${wonS(v)}</text>`}
  o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
- vals.forEach((v,i)=>{const x=ml+i*bw+bw*.18,w=bw*.64,y0=Y(0),y1=Y(v);o+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3" fill="${v<0?'var(--pinkb)':'var(--em)'}"/>`;
+ vals.forEach((v,i)=>{const x=ml+i*bw+bw*.18,w=bw*.64,y0=Y(0),y1=Y(v);o+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3" fill="${v<0?'var(--pinkb)':'var(--pos)'}"/>`;
   if(!narrow||vals.length<=8)o+=`<text x="${x+w/2}" y="${v>=0?y1-6:y0+16}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${wonS(v)}</text>`;
   o+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${i===0?'매입':i===vals.length-1?i+'년·매각':i+'년'}</text>`});
  o+=`<polyline fill="none" stroke="#e67e22" stroke-width="3" points="${cum.map((v,i)=>`${ml+i*bw+bw/2},${Y(v)}`).join(' ')}"/>`+cum.map((v,i)=>`<circle cx="${ml+i*bw+bw/2}" cy="${Y(v)}" r="4" fill="#e67e22" stroke="var(--bg)" stroke-width="2"/>`).join('');
@@ -591,6 +672,17 @@ $('f').addEventListener('keydown',e=>{const el=e.target;if(!SL[el.id]||el.readOn
 const _render2=render;render=function(){sumRoll();_render2();apprHint();drawCFChart()};
 render();
 $('f').addEventListener('input',()=>{for(const k of Object.keys(SL))if(k!=='cBase'&&k!=='cAmt')put(k);apprHint();drawCFChart()});
+
+/* ---- 막대 채움 표시 + 천 단위 쉼표 ---- */
+const COMMA=['price','etc','capex','dep','rent','ins','mgmt','appr','cAmt','landA','bldgA'];
+function fillBars(){document.querySelectorAll('.row .sl').forEach(r=>{const mn=+r.min,mx=+r.max,v=+r.value;r.style.setProperty('--p',(mx>mn?Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100)):0)+'%')})}
+function commas(){for(const k of COMMA){const el=$(k);if(!el||el===document.activeElement||el.value==='')continue;const v=parseFloat(String(el.value).replace(/,/g,''));if(isFinite(v))el.value=v.toLocaleString('ko-KR',{maximumFractionDigits:2})}}
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('sl'))fillBars()},true);
+$('f').addEventListener('input',()=>{fillBars();commas()});
+document.addEventListener('focusout',e=>{if(COMMA.includes(e.target.id))commas()});
+document.addEventListener('focusin',e=>{const el=e.target;if(COMMA.includes(el.id)&&el.value&&el.value.includes(',')){el.value=String(el.value).replace(/,/g,'');try{el.select()}catch(_){}}});
+const _render3=render;render=function(){_render3();fillBars();commas()};
+fillBars();commas();
 }
 </script>
 <script>
