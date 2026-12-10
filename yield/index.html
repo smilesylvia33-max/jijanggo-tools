@@ -32,6 +32,13 @@ legend{font-weight:800;font-size:17px;padding:0 8px 0 0}
 .row small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35;margin-top:-2px}
 .fld{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);height:42px;padding-right:8px}
 .fld:focus-within{border-color:var(--em)}
+.row .sl{grid-column:1/-1;width:100%;height:26px;margin:2px 0 0;accent-color:var(--em);cursor:pointer;touch-action:pan-y}
+.row .sl::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+.row .sl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--em);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--em);margin-top:-8px}
+.row .sl{-webkit-appearance:none;appearance:none;background:transparent}
+.row .sl::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.row .sl::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--em);border:3px solid var(--bg)}
+.slx{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-4px}
 .fld input,.fld select{border:0;background:transparent;color:var(--ink);font:16px "Schibsted Grotesk",sans-serif;width:100%;height:100%;padding:0 4px 0 10px;text-align:right;outline:0}
 .fld select{text-align:left;font-family:"Noto Sans KR",sans-serif}
 .fld span{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -92,6 +99,16 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 .mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);padding:8px max(4vw,16px);font-size:15px}.mini b{font-family:"Schibsted Grotesk",sans-serif}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 160px}.wf{grid-template-columns:6.5em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.wf .bar i,.stack div{transition:width .35s ease,left .35s ease}}
+.app{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);align-items:start}
+.lp{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 48px;border-right:2px solid var(--line);background:var(--panel)}
+.lp-h{font-weight:700;font-size:13px;color:var(--emt);margin:0 0 10px;line-height:1.4}
+.rp{min-width:0}
+.rp .main{grid-template-columns:minmax(0,1fr)}
+.rp .res{position:static}
+.rp .band{padding-inline:clamp(16px,3vw,40px)}
+@media(min-width:701px){.mini{display:none!important}}
+@media(max-width:1100px){.rp .two{grid-template-columns:minmax(0,1fr)}.rp .hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.lp{position:static;height:auto;border-right:0;border-bottom:2px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -101,7 +118,9 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 </div></header>
 <div class="mini" aria-hidden="true"><span>자기자본 <b id="mRoe">-</b></span><span>표면 <b id="mGross">-</b></span><span>IRR <b id="mIrr">-</b></span></div>
 
-<section class="band"><div class="wrap main">
+<div class="app">
+<div class="lp">
+<p class="lp-h">매물 숫자 입력 — 막대를 끌거나 숫자를 쳐 넣으면 오른쪽이 바로 바뀝니다</p>
 <form class="inputs" id="f" onsubmit="return false">
   <fieldset><legend>물건</legend>
     <div class="row" style="grid-template-columns:minmax(0,1fr)"><input class="txt" id="name" aria-label="물건명" placeholder="물건명 (예: 매산동 공장)"></div>
@@ -145,6 +164,9 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
   </fieldset>
   <div class="tools"><button class="btn" type="button" id="save">비교함에 저장</button><button class="btn ghost" type="button" id="reset">예시로 되돌리기</button></div>
 </form>
+</div>
+<div class="rp">
+<section class="band"><div class="wrap main">
 
 <aside class="res" aria-live="polite">
   <div class="hero">
@@ -258,6 +280,8 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
   </div>
 </div></section>
 
+</div>
+</div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -475,6 +499,34 @@ let start=SAMPLE;try{const c=sessionStorage.getItem(KEY+'_cur');if(c)start=JSON.
 let sg='지장고부동산중개법인(주) 이사 김지영\n010-8038-0049';try{sg=localStorage.getItem(KEY+'_sign')||sg}catch(e){}
 $('sign').value=sg.replace(/\n/g,' ');
 write(start);render();
+
+/* ---- 슬라이더: 숫자 칸 아래 막대로 끌어서 조절 ---- */
+const SL={
+ landA:{b:10000,st:10},bldgA:{b:5000,st:10},price:{b:500000,st:500},etc:{b:2000,st:10},capex:{b:50000,st:100},
+ dep:{b:50000,st:100},rent:{b:3000,st:5},ins:{b:500,st:5},mgmt:{b:2000,st:10},cAmt:{b:50000,st:100},
+ acq:{mn:0,mx:13.4,st:0.1},fee:{mn:0,mx:0.9,st:0.05},sellFee:{mn:0,mx:0.9,st:0.05},bldgR:{mn:0,mx:100,st:1},
+ vac:{mn:0,mx:30,st:0.5},tax:{mn:0,mx:1,st:0.01},rep:{mn:0,mx:20,st:0.5},ltv:{mn:0,mx:90,st:1},rate:{mn:0,mx:12,st:0.05},
+ term:{mn:1,mx:30,st:1},hold:{mn:1,mx:30,st:1},rentG:{mn:-5,mx:10,st:0.1},priceG:{mn:-10,mx:15,st:0.1},
+ gainTax:{mn:0,mx:60,st:1},target:{mn:0,mx:15,st:0.1},cBase:{mn:0,mx:10,st:0.05}};
+const nice=x=>{if(x<=0)return 1;const e=10**Math.floor(Math.log10(x)),m=x/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e};
+const numOf=el=>{const v=parseFloat(String(el.value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmtX=(k,v)=>SL[k].b?(Math.abs(v)>=10000&&['price','dep','capex','cAmt'].includes(k)?(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'억':v.toLocaleString('ko-KR')):String(v);
+function scale(k){const c=SL[k],el=$(k),r=$(k+'_sl');if(!el||!r)return;
+ if(c.b){const v=numOf(el);const mx=nice(Math.max(c.b*0.2,v*2));r.min=0;r.max=mx;r.step=Math.max(c.st,nice(mx/400)/ (nice(mx/400)>=c.st?1:1))}
+ else{r.min=c.mn;r.max=Math.max(c.mx,numOf(el));r.step=c.st}
+ const lab=$(k+'_slx');if(lab)lab.innerHTML=`<span>${fmtX(k,+r.min)}</span><span>${fmtX(k,+r.max)}</span>`}
+function put(k){const el=$(k),r=$(k+'_sl');if(!el||!r)return;const v=numOf(el);if(v>+r.max||v<+r.min)scale(k);r.value=v}
+for(const k of Object.keys(SL)){const el=$(k);if(!el)continue;const row=el.closest('.row');if(!row)continue;
+ const r=document.createElement('input');r.type='range';r.className='sl';r.id=k+'_sl';r.setAttribute('aria-label',(row.querySelector('label')?.textContent||k)+' 막대 조절');
+ const x=document.createElement('div');x.className='slx';x.id=k+'_slx';x.setAttribute('aria-hidden','true');
+ const sm=row.querySelector('small');if(sm){row.insertBefore(r,sm);row.insertBefore(x,sm)}else{row.appendChild(r);row.appendChild(x)}
+ scale(k);put(k);
+ r.addEventListener('input',e=>{e.stopPropagation();const st=+r.step;const d=st<1?(String(st).split('.')[1]||'').length:0;el.value=(+r.value).toFixed(d).replace(/\.0+$/,'');el.dispatchEvent(new Event('input',{bubbles:true}))});
+ el.addEventListener('change',()=>{scale(k);put(k)})}
+const _render=render;render=function(){_render();for(const k of Object.keys(SL))if(k!=='cBase'&&k!=='cAmt')put(k)};
+const _write=write;write=function(o){_write(o);for(const k of Object.keys(SL)){scale(k);put(k)}};
+const _rc=renderConv;renderConv=function(){_rc();put('cBase');put('cAmt')};
+render();
 }
 </script>
 </body>
