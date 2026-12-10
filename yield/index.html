@@ -114,6 +114,11 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
 @media(min-width:701px){.mini{display:none!important}}
 @media(max-width:1100px){.rp .two{grid-template-columns:minmax(0,1fr)}.rp .hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.lp{position:static;height:auto;border-right:0;border-bottom:2px solid var(--line)}}
+.roll{width:100%;border-collapse:collapse;font-size:14px}.roll th{font-size:12px;color:var(--mute);text-align:left;padding:4px}.roll td{padding:3px 2px}
+.roll input{width:100%;font:15px inherit;border:1.5px solid var(--line);border-radius:8px;padding:8px;min-height:40px;background:var(--bg);color:var(--ink);text-align:right}.roll td:first-child input{text-align:left}
+.roll .x{border:0;background:none;color:var(--neg);font-size:22px;min-width:36px;min-height:40px;cursor:pointer}
+.fld input[readonly]{color:var(--mute)}
+#cfSvg text{font-size:12px;fill:var(--mute)}
 </style>
 </head>
 <body>
@@ -134,16 +139,20 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
     <div class="row"><label for="bldgA">건물 연면적</label><div class="fld"><input id="bldgA" inputmode="decimal"><span>㎡</span></div><small id="bldgA_h"></small></div>
   </fieldset>
   <fieldset><legend>매입</legend>
-    <div class="row"><label for="price">매매가</label><div class="fld"><input id="price" data-won inputmode="numeric"><span>만원</span></div><small id="price_h"></small></div>
+    <div class="row" id="apprRow" hidden><label for="appr">감정가</label><div class="fld"><input id="appr" data-won inputmode="numeric"><span>만원</span></div><small id="appr_h"></small></div>
+    <div class="row"><label for="price" id="lbl_price">매매가</label><div class="fld"><input id="price" data-won inputmode="numeric"><span>만원</span></div><small id="price_h"></small></div>
     <div class="row"><label for="acq">취득세율 (농특·교육세 포함)</label><div class="fld"><input id="acq" inputmode="decimal"><span>%</span></div><small id="acq_h"></small></div>
     <div class="row"><label for="fee">매수 중개보수율</label><div class="fld"><input id="fee" inputmode="decimal"><span>%</span></div><small id="fee_h"></small></div>
     <label class="chk"><input type="checkbox" id="feeVat"> 중개보수에 부가세 10% 붙음 (일반과세 사무소)</label>
-    <div class="row"><label for="etc">법무사·등기·채권 등</label><div class="fld"><input id="etc" data-won inputmode="numeric"><span>만원</span></div></div>
+    <div class="row"><label for="etc" id="lbl_etc">법무사·등기·채권 등</label><div class="fld"><input id="etc" data-won inputmode="numeric"><span>만원</span></div></div>
     <div class="row"><label for="capex">수선·리모델링비</label><div class="fld"><input id="capex" data-won inputmode="numeric"><span>만원</span></div></div>
     <div class="row"><label for="bldgR">건물분 비율 (부가세 대상)</label><div class="fld"><input id="bldgR" inputmode="decimal"><span>%</span></div><small id="bldgR_h"></small></div>
     <label class="chk"><input type="checkbox" id="vatRefund"> 건물분 부가세 환급받음 (일반과세자 등록)</label>
   </fieldset>
   <fieldset><legend>임대</legend>
+    <label class="chk"><input type="checkbox" id="rollOn"> 호실·동별로 나눠 입력 (임차인 여러 명)</label>
+    <div id="rollBox" hidden><div class="scroll"><table class="roll"><thead><tr><th>호실·동</th><th>보증금(만원)</th><th>월세(만원)</th><th></th></tr></thead><tbody id="rollBody"></tbody></table></div>
+    <button type="button" class="btn ghost" id="rollAdd" style="margin:6px 0 4px">+ 호실 추가</button><p class="note" style="margin:0 0 6px">합계가 아래 보증금·월 임대료 칸에 자동으로 들어갑니다</p></div>
     <div class="row"><label for="dep">보증금</label><div class="fld"><input id="dep" data-won inputmode="numeric"><span>만원</span></div><small id="dep_h"></small></div>
     <div class="row"><label for="rent">월 임대료</label><div class="fld"><input id="rent" data-won inputmode="numeric"><span>만원</span></div><small id="rent_h"></small></div>
     <div class="row"><label for="vac">공실·연체 손실률</label><div class="fld"><input id="vac" inputmode="decimal"><span>%</span></div></div>
@@ -213,6 +222,8 @@ textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radiu
   <h2 id="cfTitle">보유기간 현금흐름과 IRR</h2>
   <p class="sub" id="cfSub"></p>
   <div class="kpis" id="exitK"></div>
+  <div class="fig" id="cfFig" style="margin:14px 0"><svg id="cfSvg" role="img" aria-label="연도별 현금흐름과 누적 손익"></svg></div>
+  <p class="note">막대는 해마다 손에 남는 돈(마지막 해는 매각 회수액 포함), 주황 선은 투자금을 뺀 누적 손익입니다. 선이 0을 넘는 해에 원금이 회수됩니다</p>
   <div class="scroll"><table id="cf"></table></div>
 </div></section>
 
@@ -533,6 +544,53 @@ const _render=render;render=function(){_render();for(const k of Object.keys(SL))
 const _write=write;write=function(o){_write(o);for(const k of Object.keys(SL)){scale(k);put(k)}};
 const _rc=renderConv;renderConv=function(){_rc();put('cBase');put('cAmt')};
 render();
+
+/* ---- 경매 낙찰 유형 ---- */
+TYPES.auction={label:'경매 낙찰',acq:4.6,fee:0,vac:5,tax:0.15,rep:3,bldgR:40,sellFee:0.9,house:false,note:'낙찰가 기준 취득세(비주거 4.6%). 주택이면 세율이 다름. 매수신청대리 수수료·명도비는 아래 기타비용에'};
+let appr=0;try{appr=+(localStorage.getItem(KEY+'_appr')||0)}catch(e){}
+$('appr').value=appr||'';
+function applyType(){const au=type==='auction';$('apprRow').hidden=!au;$('lbl_price').textContent=au?'낙찰가':'매매가';$('lbl_etc').textContent=au?'법무·명도·미납관리비·대리수수료':'법무사·등기·채권 등';apprHint()}
+function apprHint(){const a=numOf($('appr')),p=numOf($('price'));$('appr_h').textContent=a?won(a)+(p?' · 낙찰가율 '+(p/a*100).toFixed(1)+'%':''):''}
+const _chips=chips;chips=function(){_chips();applyType()};
+$('appr').addEventListener('input',()=>{appr=numOf($('appr'));try{localStorage.setItem(KEY+'_appr',String(appr))}catch(e){}apprHint()});
+$('price').addEventListener('input',apprHint);
+SL.appr={b:500000,st:500};
+(()=>{const k='appr',el=$(k),row=el.closest('.row');const r=document.createElement('input');r.type='range';r.className='sl';r.id=k+'_sl';r.setAttribute('aria-label','감정가 막대 조절');const x=document.createElement('div');x.className='slx';x.id=k+'_slx';const sm=row.querySelector('small');row.insertBefore(r,sm);row.insertBefore(x,sm);scale(k);put(k);
+ r.addEventListener('input',e=>{e.stopPropagation();el.value=r.value;el.dispatchEvent(new Event('input',{bubbles:true}))});el.addEventListener('change',()=>{scale(k);put(k)})})();
+chips();
+
+/* ---- 호실별 임대 ---- */
+let roll=[['1동 공장',5000,500],['2동 창고',3000,300]],rollOn=false;
+try{const v=JSON.parse(localStorage.getItem(KEY+'_roll')||'null');if(v){roll=v.roll||roll;rollOn=!!v.on}}catch(e){}
+const saveRoll=()=>{try{localStorage.setItem(KEY+'_roll',JSON.stringify({roll,on:rollOn}))}catch(e){}};
+function drawRoll(){$('rollBody').innerHTML=roll.map((r,i)=>`<tr><td><input data-r="${i}" data-c="0" value="${esc(String(r[0]))}" aria-label="호실"></td><td><input data-r="${i}" data-c="1" inputmode="numeric" value="${r[1]}" aria-label="보증금"></td><td><input data-r="${i}" data-c="2" inputmode="numeric" value="${r[2]}" aria-label="월세"></td><td><button type="button" class="x" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join('')}
+function sumRoll(){if(!rollOn)return;const d=roll.reduce((a,r)=>a+(+r[1]||0),0),m=roll.reduce((a,r)=>a+(+r[2]||0),0);$('dep').value=d;$('rent').value=m}
+function rollMode(){$('rollBox').hidden=!rollOn;$('rollOn').checked=rollOn;for(const k of ['dep','rent']){$(k).readOnly=rollOn;const r=$(k+'_sl');if(r)r.disabled=rollOn}if(rollOn){drawRoll();sumRoll()}}
+$('rollOn').addEventListener('change',()=>{rollOn=$('rollOn').checked;rollMode();saveRoll();render()});
+$('rollBody').addEventListener('input',e=>{const el=e.target;if(el.dataset.r==null)return;const i=+el.dataset.r,c=+el.dataset.c;roll[i][c]=c?(parseFloat(String(el.value).replace(/,/g,''))||0):el.value;sumRoll();saveRoll()});
+$('rollBody').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;roll.splice(+d.dataset.del,1);drawRoll();sumRoll();saveRoll();render()});
+$('rollAdd').addEventListener('click',()=>{roll.push([(roll.length+1)+'호',0,0]);drawRoll();saveRoll();const ins=$('rollBody').querySelectorAll('input[data-c="0"]');ins[ins.length-1]?.focus()});
+rollMode();
+
+/* ---- 현금흐름 막대 + 누적 손익 그래프 ---- */
+function drawCFChart(){const s=$('cfSvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const R=calc(read());
+ const vals=R.flows;let c=0;const cum=vals.map(v=>c+=v);const all=[0,...vals,...cum];const mx=Math.max(...all),mn=Math.min(...all),span=(mx-mn)||1;
+ const narrow=W<520,ml=narrow?8:58,mr=12,mt=24,mb=32,iw=W-ml-mr,ih=H-mt-mb,Y=v=>mt+(mx-v)/span*ih,bw=iw/vals.length;
+ let o='';if(!narrow)for(const v of [mx,mn].filter(v=>Math.abs(v)>span*0.08)){o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${wonS(v)}</text>`}
+ o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+ vals.forEach((v,i)=>{const x=ml+i*bw+bw*.18,w=bw*.64,y0=Y(0),y1=Y(v);o+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3" fill="${v<0?'var(--pinkb)':'var(--em)'}"/>`;
+  if(!narrow||vals.length<=8)o+=`<text x="${x+w/2}" y="${v>=0?y1-6:y0+16}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${wonS(v)}</text>`;
+  o+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${i===0?'매입':i===vals.length-1?i+'년·매각':i+'년'}</text>`});
+ o+=`<polyline fill="none" stroke="#e67e22" stroke-width="3" points="${cum.map((v,i)=>`${ml+i*bw+bw/2},${Y(v)}`).join(' ')}"/>`+cum.map((v,i)=>`<circle cx="${ml+i*bw+bw/2}" cy="${Y(v)}" r="4" fill="#e67e22" stroke="var(--bg)" stroke-width="2"/>`).join('');
+ s.innerHTML=o}
+const cfRO=new ResizeObserver(()=>drawCFChart());cfRO.observe($('cfFig'));
+
+/* ---- 숫자 칸에서 키보드 ↑↓ (Shift는 10배) ---- */
+$('f').addEventListener('keydown',e=>{const el=e.target;if(!SL[el.id]||el.readOnly||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const r=$(el.id+'_sl');const st=+(r?.step||1)*(e.shiftKey?10:1);const d=st<1?(String(st).split('.')[1]||'').length:0;el.value=(numOf(el)+(e.key==='ArrowUp'?st:-st)).toFixed(d).replace(/\.0+$/,'');el.dispatchEvent(new Event('input',{bubbles:true}))});
+
+const _render2=render;render=function(){sumRoll();_render2();apprHint();drawCFChart()};
+render();
+$('f').addEventListener('input',()=>{for(const k of Object.keys(SL))if(k!=='cBase'&&k!=='cAmt')put(k);apprHint();drawCFChart()});
 }
 </script>
 <script>
