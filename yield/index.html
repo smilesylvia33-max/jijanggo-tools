@@ -192,7 +192,7 @@ tr.cur td{background:light-dark(#fdecea,#3a1c19)}
 textarea{border-radius:12px}
 /* 휴대폰: 결과 띠를 화면 아래에 고정 */
 @media(max-width:700px){
- .lp{padding:12px 12px 20px}
+ .lp{padding:12px 12px 20px;overflow:visible;overscroll-behavior:auto;height:auto;position:static}
  .mini{display:flex!important;position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;background:var(--red);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
  .mini b{font-size:18px;font-weight:800;margin-left:4px}
  body{padding-bottom:64px}
